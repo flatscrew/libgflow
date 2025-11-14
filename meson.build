@@ -19,7 +19,7 @@
 # If not, see http://www.gnu.org/licenses/.
 #*********************************************************************
 
-project ('gflow', 'vala', 'c', meson_version: '>=0.47')
+project ('gflow', 'vala', 'c', meson_version: '>=0.57')
 
 pkgconfig = import('pkgconfig')
 glib = dependency('glib-2.0')
@@ -38,7 +38,10 @@ src = files([
     'gflow-source.vala',
 ])
 
-gflow_api = '1.0'
+fs = import('fs')
+
+version_file = join_paths(meson.project_source_root(), 'VERSION')
+gflow_api = fs.read(version_file).strip()
 
 gflow = library('gflow-' + gflow_api,
                 src,
