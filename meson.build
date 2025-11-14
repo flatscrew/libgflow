@@ -19,7 +19,7 @@
 # If not, see http://www.gnu.org/licenses/.
 #*********************************************************************
 
-project ('gtkflow', 'vala', 'c', meson_version: '>=0.47')
+project ('gflow', 'vala', 'c', meson_version: '>=0.47')
 
 pkgconfig = import('pkgconfig')
 glib = dependency('glib-2.0')
@@ -97,9 +97,9 @@ if get_option('enable_valadoc')
                                #        buildtarget via the output parameter.
                                #        Find a nicer solution
                                install_dir: '/tmp',
-                               command: [valadoc, '-o', 'libgflow/gflow-' + gflow_api, '--doclet', 'devhelp', '@INPUT@', '--force'],
+                               command: [valadoc, '-o', 'gflow-' + gflow_api, '--doclet', 'devhelp', '@INPUT@', '--force'],
                                output: 'gflow-' + gflow_api)
-      install_subdir(meson.current_build_dir() + '/gflow-' + gflow_api + '/gflow-' + gflow_api,
+      install_subdir(meson.current_build_dir() + '/gflow-' + gflow_api,
                      install_dir: get_option('datadir') + '/devhelp/books',
                      )
 endif
